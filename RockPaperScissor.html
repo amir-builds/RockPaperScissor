@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rock/Paper/Scissor?</title>
+</head>
+
+<body>
+    <h3>Rock/Paper/Scissor?</h3>
+    <script>
+        let humanScore = 0,
+            computerScore = 0;
+        //logic to play the entire game
+        function playGame() {
+            for (let i = 0; i < 5; i++) {
+                //logic to get computer choice
+                function getComputerChoice() {
+
+                    let num = Math.floor(Math.random() * 3);
+                    if (num === 0) {
+                        return "rock";
+                    } else if (num === 1) {
+                        return "paper";
+                    } else {
+                        return "scissor";
+                    }
+                }
+                //logic to get human choice
+
+                function getHumanChoice() {
+                    let userInput = prompt("Rock/Paper/Scissor?:");
+                    return userInput;
+                }
+
+                let computerChoice = getComputerChoice();
+                let humanChoice = getHumanChoice();
+                if(humanChoice == null){
+                    console.log("Please enter a valid input");
+                }else{
+                    humanChoice = humanChoice.toLowerCase();
+                }
+                
+
+                //logic to play a single round
+                function playRound(humanChoice, computerChoice) {
+                    if (
+                        humanChoice !== "rock" &&
+                        humanChoice !== "paper" &&
+                        humanChoice !== "scissor"
+                    ) {
+                        return "Invalid Input,Please enter rock/paper/scissor";
+                    } else if (computerChoice == humanChoice) {
+                        return "Game, Tied";
+                    } else if (
+                        (computerChoice == "rock" && humanChoice == "paper") ||
+                        (computerChoice == "paper" && humanChoice == "scissor") ||
+                        (computerChoice == "scissor" && humanChoice == "rock")
+                    ) {
+                        humanScore++;
+                        return `Hurrah, You Won! ${humanChoice} beats ${computerChoice}`;
+                    } else {
+                        computerScore++;
+                        return `You lose! ${computerChoice} beats ${humanChoice}`;
+                    }
+                }
+                // calling playRound function
+                let result = playRound(humanChoice, computerChoice);
+                console.log(result)
+
+            }
+            return ` Final result: Your Score = ${humanScore}, Computer Score = ${computerScore}`;
+        }
+        console.log(playGame());
+    </script>
+</body>
+
+</html>
